@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+.env*
+*.log
+
+# Local working material, not part of the site
+screenshots
+archive
+.claude
+.impeccable

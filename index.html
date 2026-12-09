@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yug Brahmbhatt, software engineer</title>
+    <meta
+      name="description"
+      content="Yug Brahmbhatt, software engineer in Vadodara, Gujarat. I build systems that work under load and interfaces that feel alive."
+    />
+    <meta name="theme-color" content="#141B33" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Yug Brahmbhatt, software engineer" />
+    <meta
+      property="og:description"
+      content="Systems that work under load and interfaces that feel alive."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The cold open traces the name from these two faces: preloaded. -->
+    <link rel="preload" href="/fonts/noto-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // The gate needs the app. If the app never starts (blocked, offline,
+      // too old a browser), fall back to the plain document after 10 s.
+      (function () {
+        var root = document.documentElement;
+        root.classList.replace("no-js", "js");
+        window.setTimeout(function () {
+          if (root.hasAttribute("data-booted")) return;
+          root.classList.replace("js", "no-js");
+          root.classList.remove("is-scroll-locked", "is-intro-pending");
+        }, 10000);
+      })();
+    </script>
+    <script nomodule>
+      document.documentElement.classList.replace("js", "no-js");
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <nav class="skip-links" aria-label="Skip links">
+      <a class="skip-link" href="#work">Skip to work</a>
+      <a class="skip-link" href="#contact">Skip to contact</a>
+    </nav>
+
+    <canvas class="flock" id="flock" aria-hidden="true"></canvas>
+
+    <div class="gate" id="gate" tabindex="-1" role="dialog" aria-modal="true" aria-label="Yug Brahmbhatt, software engineer">
+      <button class="gate__skip" type="button" data-gate-skip>Skip intro</button>
+      <p class="gate__card">
+        <span class="gate__card-name">Yug Brahmbhatt</span>
+        <span class="gate__card-role">Software engineer, Vadodara</span>
+      </p>
+      <div class="gate__ring" data-gate-ring role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <!-- rotate: the arcs start at 12 o'clock and run clockwise, like the birds -->
+          <circle class="gate__track" data-gate-track cx="50" cy="50" r="48" transform="rotate(-90 50 50)" />
+          <circle class="gate__fill" data-gate-fill cx="50" cy="50" r="48" transform="rotate(-90 50 50)" />
+        </svg>
+      </div>
+      <button class="gate__hold" type="button" data-gate-hold aria-describedby="gate-status" aria-keyshortcuts="Space Enter">
+        Press and hold to begin
+      </button>
+      <p class="visually-hidden" id="gate-status" data-gate-status role="status">Loading</p>
+      <button class="sound-toggle gate__sound" type="button" data-gate-sound aria-label="Sound" aria-pressed="true" aria-keyshortcuts="m">
+        <span class="sound-toggle__hint" aria-hidden="true">Sound <span data-sound-state>on</span> <kbd>M</kbd></span>
+        <span class="sound-toggle__bars" aria-hidden="true"><span data-sound-bar></span><span data-sound-bar></span><span data-sound-bar></span><span data-sound-bar></span></span>
+      </button>
+    </div>
+
+    <main class="film" id="film">
+      <section class="scene scene--open" id="open" aria-labelledby="name">
+        <div class="grid">
+          <h1 class="open__name" id="name" data-fit-lockup><span class="line">Yug</span> <span class="line" data-fit>Brahmbhatt</span></h1>
+          <p class="open__role">
+            Software engineer. I build systems that work under load and interfaces that feel alive.
+          </p>
+        </div>
+      </section>
+
+      <section class="scene scene--work" id="work" aria-labelledby="work-title">
+        <h2 class="visually-hidden" id="work-title">Selected work</h2>
+
+        <article class="project project--orvexa" id="orvexa" data-formation="orvexa" aria-labelledby="orvexa-title">
+          <div class="grid project__grid">
+            <div class="project__stage" data-stage aria-hidden="true"></div>
+            <div class="project__card">
+              <h3 class="project__title" id="orvexa-title">ORVEXA</h3>
+              <div class="project__copy">
+                <p class="project__purpose">Tracks satellites live and screens them for collision risk.</p>
+                <p class="project__stack"><span class="visually-hidden">Stack: </span>Python, FastAPI, Skyfield, React, TypeScript, CesiumJS, WebSockets</p>
+                <a class="link project__link" href="https://github.com/yug0973/ORVEXA" rel="noopener">
+                  View the code on GitHub<span class="visually-hidden">: ORVEXA</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project--interviewai" id="interviewai" data-formation="waveform" aria-labelledby="interviewai-title">
+          <div class="grid project__grid">
+            <div class="project__stage" data-stage aria-hidden="true"></div>
+            <div class="project__card">
+              <h3 class="project__title" id="interviewai-title"><span class="line">InterviewAI</span> <span class="line">Pro</span></h3>
+              <div class="project__copy">
+                <p class="project__purpose">Live voice mock interviews that follow up on your last answer.</p>
+                <p class="project__stack"><span class="visually-hidden">Stack: </span>React, TypeScript, Node.js, WebSockets, PostgreSQL, Redis, BullMQ</p>
+                <a class="link project__link" href="https://github.com/yug0973/interviewai-pro" rel="noopener">
+                  View the code on GitHub<span class="visually-hidden">: InterviewAI Pro</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project--analytics" id="analytics" data-formation="streams" aria-labelledby="analytics-title">
+          <div class="grid project__grid">
+            <div class="project__stage" data-stage aria-hidden="true"></div>
+            <div class="project__card">
+              <h3 class="project__title" id="analytics-title" data-sky-title><span class="line">Analytics</span> <span class="line">Engine</span></h3>
+              <div class="project__copy">
+                <p class="project__purpose">A high-throughput Kafka pipeline for live metrics and alerts.</p>
+                <p class="project__stack"><span class="visually-hidden">Stack: </span>Node.js, Apache Kafka, PostgreSQL, Redis, WebSockets, React, Docker</p>
+                <a class="link project__link" href="https://github.com/yug0973/analytics-engine" rel="noopener">
+                  View the code on GitHub<span class="visually-hidden">: Analytics Engine</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project--mentor" id="mentor" data-formation="path" aria-labelledby="mentor-title">
+          <div class="grid project__grid">
+            <div class="project__stage" data-stage aria-hidden="true"></div>
+            <div class="project__card">
+              <h3 class="project__title" id="mentor-title" data-sky-title><span class="line">AI</span> <span class="line">Mentor</span></h3>
+              <div class="project__copy">
+                <p class="project__purpose">A learning roadmap as a graph that re-routes at every checkpoint.</p>
+                <p class="project__stack"><span class="visually-hidden">Stack: </span>React, TypeScript, Node.js, FastAPI, PostgreSQL, Prisma, Gemini</p>
+                <a class="link project__link" href="https://github.com/yug0973/ai-mentor" rel="noopener">
+                  View the code on GitHub<span class="visually-hidden">: AI Mentor</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="scene scene--also" id="also" aria-labelledby="also-title">
+        <div class="grid">
+          <div class="also">
+            <h2 class="also__title" id="also-title">Also built</h2>
+            <ul class="index">
+              <li class="index__item">
+                <a
+                  class="index__link"
+                  href="https://github.com/yug0973/SmartDemand"
+                  rel="noopener"
+                >
+                  <span class="index__name">SmartDemand</span>
+                  <span class="index__desc">Demand forecasting and production planning</span>
+                  <span class="index__meta">Next.js, Python, machine learning</span>
+                </a>
+              </li>
+              <li class="index__item">
+                <a
+                  class="index__link"
+                  href="https://github.com/yug0973/Expense-Tracker-App"
+                  rel="noopener"
+                >
+                  <span class="index__name">Expense Tracker</span>
+                  <span class="index__desc">Tracks spending and savings goals, and works out how much is safe to spend each day</span>
+                  <span class="index__meta">Flutter</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene--principles" id="principles" aria-labelledby="principles-title">
+        <h2 class="visually-hidden" id="principles-title">How I work</h2>
+        <ul class="principles">
+          <li class="principle"><div class="grid"><p class="principle__text"><span class="line">Measure</span> <span class="line">before you</span> <span class="line">optimise.</span></p></div></li>
+          <li class="principle"><div class="grid"><p class="principle__text"><span class="line">Design for</span> <span class="line">the failure,</span> <span class="line">then the feature.</span></p></div></li>
+          <li class="principle"><div class="grid"><p class="principle__text"><span class="line">Make the</span> <span class="line">slow path</span> <span class="line">visible.</span></p></div></li>
+          <li class="principle"><div class="grid"><p class="principle__text"><span class="line">Ship small,</span> <span class="line">keep it</span> <span class="line">reversible.</span></p></div></li>
+        </ul>
+      </section>
+
+      <section class="scene scene--credits" id="credits" aria-labelledby="credits-title">
+        <h2 class="visually-hidden" id="credits-title">Credits</h2>
+        <div class="grid">
+          <dl class="roll">
+            <div class="roll__group">
+              <dt class="roll__label">Projects</dt>
+              <dd class="roll__name">ORVEXA</dd>
+              <dd class="roll__name">InterviewAI Pro</dd>
+              <dd class="roll__name">Analytics Engine</dd>
+              <dd class="roll__name">AI Mentor</dd>
+              <dd class="roll__name">SmartDemand</dd>
+              <dd class="roll__name">Expense Tracker</dd>
+            </div>
+            <div class="roll__group">
+              <dt class="roll__label">Built with</dt>
+              <dd class="roll__tech">TypeScript, Python</dd>
+              <dd class="roll__tech">React, Node.js, FastAPI</dd>
+              <dd class="roll__tech">PostgreSQL, Redis, Apache&nbsp;Kafka</dd>
+              <dd class="roll__tech">WebSockets, Docker</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="scene scene--contact" id="contact" aria-labelledby="contact-title">
+        <div class="grid">
+          <div class="finale">
+            <h2 class="contact__title" id="contact-title"><span class="line">Let&rsquo;s</span> <span class="line">build something.</span></h2>
+            <p class="contact__email">
+              <a class="contact__address" href="mailto:yugbrahmbhatt000@gmail.com" data-email="yugbrahmbhatt000@gmail.com" data-fit>yugbrahmbhatt000@gmail.com</a>
+              <span class="visually-hidden" id="email-hint" hidden>Copies the address</span>
+            </p>
+            <p class="contact__links">
+              <a class="link" href="https://github.com/yug0973" rel="noopener">GitHub</a>
+              <span class="contact__dot" aria-hidden="true">&middot;</span>
+              <a class="link" href="https://www.linkedin.com/in/yug-brahmbhatt-b866bb285" rel="noopener">LinkedIn</a>
+            </p>
+            <p class="contact__availability">Open to internships &amp; full-time roles.</p>
+            <p class="contact__clock" data-clock hidden>Vadodara, <time data-clock-time>00:00</time> IST</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <p class="footer__copy">&copy; 2026 Yug Brahmbhatt</p>
+      <button class="footer__replay" type="button" data-replay hidden>Replay intro</button>
+    </footer>
+
+    <button class="sound-toggle sound-toggle--page" type="button" id="sound-toggle" aria-label="Sound" aria-pressed="false" aria-keyshortcuts="m" hidden>
+        <span class="sound-toggle__hint" aria-hidden="true">Sound <span data-sound-state>off</span> <kbd>M</kbd></span>
+        <span class="sound-toggle__bars" aria-hidden="true"><span data-sound-bar></span><span data-sound-bar></span><span data-sound-bar></span><span data-sound-bar></span></span>
+    </button>
+
+    <div class="progress" id="progress" aria-hidden="true" hidden><span class="progress__fill"></span></div>
+
+    <!-- Where the film is: the scene's number, and a hairline that fills through the scene (ui/folio.ts). -->
+    <div class="folio" id="folio" aria-hidden="true" hidden>
+      <span class="folio__number" data-folio-number>01</span>
+      <span class="folio__total" data-folio-total>/08</span>
+      <span class="folio__name" data-folio-name>Yug Brahmbhatt</span>
+      <span class="folio__rule"><span class="folio__through" data-folio-mark></span></span>
+    </div>
+
+    <div class="chrome" id="chrome">
+      <button class="chrome__control" type="button" id="tilt-toggle" hidden>Steer by tilting</button>
+      <button class="chrome__control" type="button" id="skip-intro" hidden>Skip intro</button>
+    </div>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <!-- Replay intro dips to night before cutting back to the start. -->
+    <div class="curtain" id="curtain" aria-hidden="true"></div>
+  </body>
+</html>

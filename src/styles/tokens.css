@@ -1,0 +1,63 @@
+/*
+ * Portfolio design tokens.
+ * Palette "blue hour". --violet-haze and --signal-red are WebGL-only and are
+ * mirrored in src/core/palette.ts; they must never colour DOM elements. In
+ * the DOM the type is bone on the sky, and sodium is the one accent.
+ */
+:root {
+  /* colour */
+  --dusk-ink: #141b33;
+  --dusk-blue: #2a3a6b;
+  --violet-haze: #6e5a8c;
+  --sodium: #f2b66d;
+  --bone: #e8e4dc;
+  --bone-hairline: rgb(232 228 220 / 0.18);
+  --signal-red: #e2574c;
+
+  /* type */
+  --font-display: "Noto Serif Display", Didot, "Bodoni 72", Georgia, serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --text-small: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+  --text: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-large: clamp(1.0625rem, 0.96rem + 0.42vw, 1.375rem);
+
+  /*
+   * Display: the title sizes (base.css, display type), and a small one for
+   * the gate and the folio. The name is fitted to its measure instead
+   * (ui/poster-fit.ts). A credit never wraps, so it is capped at 10.5vw:
+   * INTERVIEWAI, the longest, then fits a phone's column.
+   */
+  --display-credit: min(clamp(2.5rem, 0.9rem + 8.2vw, 8.5rem), 10.5vw);
+  --display-statement: clamp(2.25rem, 0.9rem + 6vw, 6.25rem);
+  --display-billing: clamp(1.75rem, 1rem + 2.8vw, 3.5rem);
+  --display-small: clamp(1.5rem, 1.15rem + 1.3vw, 2.5rem);
+
+  --leading-body: 1.55;
+  /* Capitals only: 0.94 leaves 0.22 em between lines (cap height 0.72 em). */
+  --leading-display: 0.94;
+  /* Tight at display sizes; the pairs keep the face's kerning (titles.ts). */
+  --tracking-display: -0.012em;
+  --tracking-caps: 0.06em;
+  --measure: 60ch;
+
+  /* layout: one 12-column grid */
+  --margin: max(24px, 8vw);
+  --gutter: 24px;
+  --columns: 12;
+
+  /* motion */
+  --ease-dusk: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-quick: 200ms;
+  --dur-calm: 1200ms;
+
+  /* layers */
+  --z-flock: 0;
+  --z-content: 1;
+  --z-chrome: 5;
+  --z-gate: 10;
+  --z-toast: 20;
+  --z-cursor: 30;
+
+  color-scheme: dark;
+}

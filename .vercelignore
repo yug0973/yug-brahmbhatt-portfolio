@@ -1,0 +1,10 @@
+# Vercel builds from source; it needs only the app, its config and the lockfile.
+node_modules
+dist
+screenshots
+.claude
+.impeccable
+DESIGN_PLAN.md
+.env
+.env.*
+archive

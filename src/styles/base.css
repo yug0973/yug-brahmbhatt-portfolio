@@ -1,0 +1,1006 @@
+/*
+ * Base layer: reset, typography, the 12-column grid, and the readable
+ * document every visitor gets. This file alone renders the full site as a
+ * typeset page (no JS, no WebGL). Immersive scene layout is layered on top
+ * by the scene modules.
+ */
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Locking scroll must not change the layout width. */
+  scrollbar-gutter: stable;
+  /* The browser's grey scrollbar is the one surface the palette didn't reach. */
+  scrollbar-color: var(--dusk-blue) var(--dusk-ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--dusk-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--dusk-ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: var(--text);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--sodium);
+  color: var(--dusk-ink);
+}
+
+/* ---------- accessibility utilities ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus {
+  outline: none;
+}
+
+/* Headings and regions focused by script (entry, skip links) are not controls. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sodium);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-links {
+  position: fixed;
+  inset: 16px auto auto var(--margin);
+  z-index: calc(var(--z-gate) + 1);
+  display: flex;
+  gap: 12px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0;
+  padding: 0.6em 1em;
+  background: var(--dusk-blue);
+  color: var(--bone);
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(calc(-100% - 32px));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .grid > * {
+    grid-column: 1 / span 7;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid > * {
+    grid-column: 1 / span 5;
+  }
+}
+
+/* ---------- display type ---------- */
+/*
+ * One face for every title: Noto Serif Display, black, extra-condensed
+ * capitals in bone, set tight and kerned (splitting a title into letters
+ * drops the kerning; titles.ts puts it back). Four sizes and no others
+ * (tokens.css):
+ *
+ *   the name              fitted: the surname runs the full measure
+ *   --display-credit      the four project titles
+ *   --display-statement   "Also built", the principles, the closing line
+ *   --display-billing     the other work and the end-credit names
+ *
+ * A .line is a break set for the sense of the words; on a narrow screen a
+ * statement line may break again, balanced.
+ */
+.open__name,
+.project__title,
+.also__title,
+.principle__text,
+.contact__title,
+.index__name,
+.roll__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62.5%;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+.line {
+  display: block;
+}
+
+/* A split word is a box of letter boxes: it must never wrap inside itself. */
+.title-word {
+  white-space: nowrap;
+}
+
+/* A credit never breaks: its size is capped so INTERVIEWAI fits a phone. */
+.project__title {
+  font-size: var(--display-credit);
+  white-space: nowrap;
+}
+
+.also__title,
+.principle__text,
+.contact__title {
+  font-size: var(--display-statement);
+  text-wrap: balance;
+}
+
+/* Smaller, so it takes back the tracking the large sizes give up. */
+.index__name,
+.roll__name {
+  font-size: var(--display-billing);
+  letter-spacing: 0;
+}
+
+/*
+ * The name: one lockup. "YUG" stands over "BRAHMBHATT" at the same size,
+ * and the surname runs the full measure (poster-fit.ts writes the
+ * lockup's --lockup-em).
+ */
+.open__name {
+  container-type: inline-size;
+}
+
+.open__name .line {
+  font-size: calc(100cqi / var(--lockup-em, 6.5));
+  white-space: nowrap;
+}
+
+/* The name runs the full width of the page, not the text column. */
+.grid > .open__name {
+  grid-column: 1 / -1;
+}
+
+.open__role {
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  max-width: 46ch;
+  font-size: var(--text-large);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Where the project's formation stands; laid out only in the scroll film. */
+.project__stage {
+  display: none;
+}
+
+/* ---------- the small print: Archivo ---------- */
+/* One line where the composition gives it room. */
+.project__purpose {
+  margin-top: 1.25rem;
+  max-width: var(--measure);
+  font-size: var(--text-large);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* The stack: one line of capitals, the way a bill lists the support acts. */
+.project__stack,
+.roll__label,
+.index__meta,
+.contact__clock {
+  font-size: var(--text-small);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.project__stack {
+  margin-top: 0.75rem;
+  max-width: var(--measure);
+  color: var(--sodium);
+}
+
+.project__link {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+/* ---------- end credits: the roll ---------- */
+.roll {
+  display: grid;
+  gap: clamp(3rem, 10vh, 6rem);
+}
+
+.roll__group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* The role, the way a bill names it: small capitals above the names. */
+.roll__label {
+  margin-bottom: 0.75rem;
+  color: var(--sodium);
+}
+
+.roll__tech {
+  font-size: var(--text-large);
+  line-height: 1.4;
+}
+
+/* ---------- end credits: the final card ---------- */
+.finale {
+  display: grid;
+  justify-items: start;
+}
+
+/*
+ * The address is one large line: it never wraps (it is the line people
+ * copy), so it is fitted to the column it sits in, up to 36 px (26
+ * characters of Archivo bold are about 13.6 em).
+ */
+.contact__email {
+  container-type: inline-size;
+  width: 100%;
+  margin-top: clamp(1.75rem, 5vh, 3rem);
+}
+
+.contact__address {
+  display: inline-block;
+  color: var(--bone);
+  font-weight: 700;
+  font-size: min(2.25rem, calc(100cqi / var(--em, 13.6)));
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-color: var(--sodium);
+  text-decoration-thickness: max(1px, 0.04em);
+  text-underline-offset: 0.22em;
+  touch-action: manipulation;
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+@media (hover: hover) {
+  .contact__address:hover {
+    color: var(--sodium);
+  }
+}
+
+.contact__links {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+/* One quiet line at body size. */
+.contact__availability {
+  margin-top: 1.25rem;
+  text-wrap: balance;
+}
+
+.contact__clock {
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.75rem;
+  min-height: 44px;
+  padding-inline: var(--margin);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.footer__replay {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration-line: underline;
+  text-decoration-color: var(--sodium);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+@media (hover: hover) {
+  .footer__replay:hover {
+    color: var(--sodium);
+  }
+}
+
+/* Phones: the footer row sits above the fixed controls at the bottom left. */
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px);
+  }
+}
+
+/* Replay intro dips to night, cuts to the start, and lifts. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-gate) - 1);
+  background: #05071a;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- links and buttons ---------- */
+.link {
+  color: var(--bone);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sodium);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--sodium);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75em 1.35em;
+  border: 1px solid rgb(232 228 220 / 0.5);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    border-color var(--dur-quick) var(--ease-dusk),
+    color var(--dur-quick) var(--ease-dusk);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--sodium);
+    color: var(--sodium);
+  }
+}
+
+.button:active {
+  border-color: var(--sodium);
+}
+
+.button--small {
+  min-height: 40px;
+  padding: 0.45em 0.9em;
+  font-size: var(--text-small);
+}
+
+/* ---------- the readable document (fallback and base flow) ---------- */
+.film {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.scene {
+  padding-block: clamp(4rem, 14vh, 10rem);
+}
+
+.scene--open {
+  min-height: 100svh;
+  display: grid;
+  align-content: end;
+  padding-bottom: clamp(3rem, 12vh, 8rem);
+}
+
+.project + .project {
+  margin-top: clamp(5rem, 16vh, 11rem);
+}
+
+.also {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid > .also {
+    grid-column: 1 / span 7;
+  }
+}
+
+/* The other work: a plain list on the sky, a hairline between entries. */
+.index__item + .index__item {
+  border-top: 1px solid var(--bone-hairline);
+}
+
+/* Name, line, stack: one column at every width, so the name never runs
+   into the stack beside it. */
+.index__link {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 1.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.index__name {
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+.index__desc {
+  margin-top: 0.35rem;
+}
+
+.index__meta {
+  color: var(--sodium);
+}
+
+@media (hover: hover) {
+  .index__link:hover .index__name {
+    color: var(--sodium);
+  }
+}
+
+.principle + .principle {
+  margin-top: clamp(4rem, 14vh, 9rem);
+}
+
+/* ---------- WebGL canvas ---------- */
+.flock {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--z-flock);
+  /* The window's full width (innerWidth), under a classic scrollbar too, so
+     the renderer's aspect and every pixel-to-world mapping agree with what
+     is drawn: DOM text and the flock line up to the pixel. */
+  width: 100vw;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.no-js .flock,
+.no-webgl .flock {
+  display: none;
+}
+
+/* ---------- the hold gate ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-gate);
+  display: none;
+  /* The whole screen is the hold target. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: default;
+}
+
+.js .gate {
+  display: block;
+}
+
+/* Until the sky renders, a CSS stand-in for it; it fades as the sky arrives. */
+.gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #0c1130 0%, #1c2650 55%, #3a4372 82%, #4a4370 100%);
+  transition: opacity var(--dur-calm) var(--ease-dusk);
+}
+
+.gate.is-live::before {
+  opacity: 0;
+}
+
+/* A CSS transition, not a JS tween: opacity runs on the compositor, so the
+   fade stays smooth while the burst and the push-in run behind it. */
+.gate.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-calm) var(--ease-dusk),
+    visibility 0s linear var(--dur-calm);
+}
+
+.gate__card {
+  position: absolute;
+  top: max(28px, env(safe-area-inset-top));
+  left: var(--margin);
+  display: grid;
+  gap: 0.15em;
+  margin: 0;
+  color: var(--bone);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* The name on the gate, small, in the display face. */
+.gate__card-name {
+  font-family: var(--font-display);
+  font-size: var(--display-small);
+  font-weight: 900;
+  font-stretch: 62.5%;
+  line-height: 0.95;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+.gate__sound {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: calc(var(--margin) - 12px);
+}
+
+.gate__skip {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  padding: 0.6em 1em;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dusk-blue);
+  color: var(--bone);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, calc(-100% - 32px));
+}
+
+.gate__skip:focus-visible {
+  transform: translateX(-50%);
+}
+
+/* The ring: the birds close into it; the hairline track is the loading bar. */
+.gate__ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(150px, 15vw, 210px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.gate__ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Stroke widths are in viewBox units (the ring is 150..210 px across). */
+.gate__track,
+.gate__fill {
+  fill: none;
+}
+
+.gate__track {
+  stroke: var(--bone-hairline);
+  stroke-width: 0.6;
+  transition: opacity var(--dur-calm) var(--ease-dusk);
+}
+
+/* Loaded, and the birds are the ring now. */
+.gate.is-ready.is-live .gate__track {
+  opacity: 0;
+}
+
+.gate__fill {
+  stroke: var(--sodium);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.gate.is-fallback .gate__fill {
+  opacity: 1;
+}
+
+.gate:focus {
+  outline: none;
+}
+
+.gate__hold {
+  position: absolute;
+  left: 50%;
+  /* Below the circling birds' lowest lap (1.7 ring radii). */
+  top: calc(46% + clamp(75px, 7.5vw, 105px) * 1.75 + 1.25rem);
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 0.75em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--bone);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: inherit;
+  opacity: calc(1 - var(--gate-progress, 0) * 0.6);
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+.gate.is-holding .gate__hold {
+  color: var(--sodium);
+}
+
+@media (max-width: 767px) {
+  .gate__ring {
+    top: 42%;
+  }
+
+  .gate__hold {
+    top: calc(42% + 75px * 1.75 + 1rem);
+  }
+}
+
+/* ---------- fixed chrome ---------- */
+.chrome {
+  position: fixed;
+  /* A flat ink backing keeps the controls readable over body text in the
+     scrolling document; the inset keeps their text on the grid margin. */
+  left: calc(var(--margin) - 12px);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: var(--z-chrome);
+  display: flex;
+  gap: 1.5rem;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: var(--dusk-ink);
+}
+
+.chrome:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.chrome__control {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bone);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--dur-quick) var(--ease-dusk);
+}
+
+@media (hover: hover) {
+  .chrome__control:hover {
+    color: var(--sodium);
+  }
+}
+
+/* ---------- ring cursor (ui/cursor.ts) ---------- */
+html.has-ring-cursor,
+html.has-ring-cursor * {
+  cursor: none !important;
+}
+
+/* Text fields keep the native caret cursor; the ring hides over them. */
+html.has-ring-cursor :is(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+  cursor: text !important;
+}
+
+html.has-ring-cursor select {
+  cursor: default !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  transition: opacity var(--dur-quick) var(--ease-dusk);
+}
+
+.cursor.is-away,
+.cursor.is-native {
+  opacity: 0;
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor__ring {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--sodium);
+  transition:
+    width 240ms var(--ease-dusk),
+    height 240ms var(--ease-dusk),
+    background-color 240ms var(--ease-dusk);
+}
+
+.cursor__dot {
+  width: 4px;
+  height: 4px;
+  background: var(--sodium);
+  transition: opacity var(--dur-quick) var(--ease-dusk);
+}
+
+.cursor.is-link .cursor__ring {
+  width: 46px;
+  height: 46px;
+  background: color-mix(in srgb, var(--sodium) 12%, transparent);
+}
+
+.cursor.is-link .cursor__dot {
+  opacity: 0;
+}
+
+.cursor.is-down .cursor__ring {
+  width: 20px;
+  height: 20px;
+}
+
+.cursor.is-link.is-down .cursor__ring {
+  width: 38px;
+  height: 38px;
+}
+
+/* ---------- sound toggle (the gate's and the page's, in the same place) ---------- */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--bone);
+  font-size: var(--text-small);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sound-toggle--page {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: calc(var(--margin) - 12px);
+  z-index: var(--z-chrome);
+}
+
+/* The document version scrolls text under it: give it the chrome's backing. */
+.no-webgl .sound-toggle--page {
+  background: var(--dusk-ink);
+}
+
+.sound-toggle__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.sound-toggle__bars > span {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--bone);
+  opacity: 0.72;
+  transform: scaleY(0.14);
+  transform-origin: 50% 100%;
+  transition:
+    background-color var(--dur-quick) var(--ease-dusk),
+    opacity var(--dur-quick) var(--ease-dusk);
+}
+
+.sound-toggle.is-on .sound-toggle__bars > span {
+  background: var(--sodium);
+  opacity: 1;
+}
+
+/* "Sound off  M": only on hover and keyboard focus. It hangs to the left of
+   the bars, outside the button's box, so the button stays 44px wide and the
+   hint itself is not a place to click. */
+.sound-toggle__hint {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity var(--dur-quick) var(--ease-dusk),
+    transform var(--dur-quick) var(--ease-dusk);
+}
+
+.sound-toggle__hint kbd {
+  min-width: 1.5em;
+  padding: 0 0.3em;
+  border: 1px solid var(--bone-hairline);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .sound-toggle:hover .sound-toggle__hint {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.sound-toggle:focus-visible .sound-toggle__hint {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed;
+  left: var(--margin);
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px);
+  z-index: var(--z-toast);
+  padding: 0.7em 1.1em;
+  border-radius: 8px;
+  background: var(--dusk-blue);
+  color: var(--bone);
+  font-size: var(--text-small);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-dusk),
+    transform 400ms var(--ease-dusk);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.toast:empty {
+  visibility: hidden;
+}
+
+/* Sound confirmations stand under the sound toggle, top right. */
+.toast.is-corner {
+  top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+  right: var(--margin);
+  bottom: auto;
+  left: auto;
+  transform: translateY(-8px);
+}
+
+.toast.is-corner.is-visible {
+  transform: none;
+}
+
+/* Phones: above the footer row too, which shares the controls' band. */
+@media (max-width: 767px) {
+  .toast {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 56px + 44px);
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .toast {
+    transform: none;
+  }
+}
+
+/* The same, when boot detected reduced motion (or ?motion=reduce). */
+.reduced-motion .toast {
+  transform: none;
+}
